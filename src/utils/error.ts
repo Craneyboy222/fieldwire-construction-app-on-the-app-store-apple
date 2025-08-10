@@ -1,0 +1,16 @@
+export class AppError extends Error {
+  constructor(message, statusCode) {
+    super(message);
+    this.statusCode = statusCode;
+    this.status = `${statusCode}`.startsWith('4') ? 'fail' : 'error';
+    Error.captureStackTrace(this, this.constructor);
+  }
+}
+
+export const handleErrors = (err, req, res, next) => {
+  const { statusCode, message } = err;
+  res.status(statusCode).json({
+    status: err.status,
+    message
+  });
+};

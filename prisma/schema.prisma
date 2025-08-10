@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model Project {
+  id          Int       @id @default(autoincrement())
+  name        String    @db.VarChar(255)
+  description String?
+  startDate   DateTime?
+  endDate     DateTime?
+  status      String    @db.VarChar(50)
+  tasks       Task[]
+  documents   Document[]
+  messages    Message[]
+  @@index([name], name: "idx_project_name")
+}
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  project     Project  @relation(fields: [projectId], references: [id])
+  projectId   Int
+  title       String   @db.VarChar(255)
+  description String?
+  assignedTo  Int?
+  dueDate     DateTime?
+  status      String   @db.VarChar(50)
+  @@index([title], name: "idx_task_title")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique @db.VarChar(255)
+  email        String   @unique @db.VarChar(255)
+  passwordHash String   @db.VarChar(255)
+  role         String   @db.VarChar(50)
+  messages     Message[]
+}
+
+model Document {
+  id        Int      @id @default(autoincrement())
+  project   Project  @relation(fields: [projectId], references: [id])
+  projectId Int
+  filePath  String   @db.VarChar(255)
+  uploadedAt DateTime?
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  project   Project  @relation(fields: [projectId], references: [id])
+  projectId Int
+  sender    User     @relation(fields: [senderId], references: [id])
+  senderId  Int
+  content   String
+  sentAt    DateTime?
+  @@index([sentAt], name: "idx_message_sentAt")
+}

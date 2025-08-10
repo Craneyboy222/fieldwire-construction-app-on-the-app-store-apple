@@ -1,0 +1,32 @@
+load_balancer:
+  type: application
+  auto_scaling:
+    min_instances: 2
+    max_instances: 10
+    cpu_utilization_threshold: 70
+cdn:
+  provider: CloudFront
+  distribution:
+    origin:
+      domainName: your-app.s3.amazonaws.com
+    defaultCacheBehavior:
+      targetOriginId: S3-your-app
+      viewerProtocolPolicy: redirect-to-https
+      allowedMethods:
+        - GET
+        - HEAD
+      cachedMethods:
+        - GET
+        - HEAD
+performance_testing:
+  tools:
+    - tool: JMeter
+      config:
+        threads: 100
+        ramp_up: 60
+        duration: 300
+    - tool: k6
+      script: load-test.js
+      options:
+        vus: 50
+        duration: 1m

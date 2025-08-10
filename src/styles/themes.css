@@ -1,0 +1,28 @@
+/* Theme styles */
+:root {
+  --primary-color: #3b82f6;
+  --secondary-color: #f3f4f6;
+  --accent-color: #10b981;
+  --text-color: #333333;
+  --background-color: #ffffff;
+  --border-color: #d1d5db;
+}
+
+[data-theme='dark'] {
+  --primary-color: #2563eb;
+  --secondary-color: #1f2937;
+  --accent-color: #059669;
+  --text-color: #f9fafb;
+  --background-color: #111827;
+  --border-color: #374151;
+}
+
+.theme-light {
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+.theme-dark {
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
